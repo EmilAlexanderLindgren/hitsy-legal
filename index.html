@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hitsy – Hear the song. Guess the year.</title>
-<meta name="description" content="Hitsy is the music party game. Hear the song, put the card in the right place on the timeline and be first to ten cards. For iPhone and iPad.">
+<title>Hitsy: Hear the song. Guess the year.</title>
+<meta name="description" content="Hitsy is the music party game. Hear the song, put the card in the right place on your timeline and be first to 10 cards. Play with friends, on your own, or take the daily challenge. For iPhone and iPad.">
 <meta name="theme-color" content="#06050f">
-<meta property="og:title" content="Hitsy – Hear the song. Guess the year.">
-<meta property="og:description" content="The music party game. 4,000+ cards, 10+ packs, 2–6 players.">
+<meta property="og:title" content="Hitsy: Hear the song. Guess the year.">
+<meta property="og:description" content="The music party game. 7,000+ cards, 20+ packs, 2 to 6 players.">
 <meta property="og:image" content="https://hitsy.se/assets/og.jpg">
 <meta property="og:url" content="https://hitsy.se/">
 <meta property="og:type" content="website">
@@ -151,14 +151,45 @@
   /* ─── the packs: one long reel of card backs ─── */
   .packs { padding: clamp(48px, 8vh, 100px) 0 clamp(56px, 8vh, 96px); text-align: center; overflow: hidden; }
   .reel { margin-top: clamp(20px, 3vw, 36px); padding: 28px 0 16px; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-  .track { display: flex; gap: clamp(16px, 2vw, 28px); width: max-content; animation: reel 60s linear infinite; }
+  .track { display: flex; gap: clamp(16px, 2vw, 28px); width: max-content; animation: reel 120s linear infinite; }
   @keyframes reel { to { transform: translateX(-50%); } }
   .back { flex: none; width: clamp(120px, 14vw, 190px); text-align: center; transition: transform .35s cubic-bezier(.2,.9,.25,1.2); }
   .back:nth-child(odd) { transform: rotate(-3deg) translateY(6px); } .back:nth-child(even) { transform: rotate(2.5deg); }
   @media (hover: hover) { .back:hover { transform: translateY(-14px) rotate(0) scale(1.06); } }   /* no sticky lift after a tap */
   .back img { width: 100%; aspect-ratio: 540 / 800; border-radius: var(--card-r); filter: drop-shadow(0 18px 26px rgba(0,0,0,.5)); }
   .back b { display: block; margin-top: 12px; font: 15px/1.2 "Cal Sans", sans-serif; font-weight: 400; color: var(--soft); white-space: nowrap; }
-  .free { margin: clamp(14px, 2vw, 24px) 20px 0; color: var(--faint); font-size: 15px; letter-spacing: .02em; text-wrap: balance; }
+
+  /* ─── the three ways to play: the game's own screens, one a row ─── */
+  .modes { padding: clamp(32px, 6vh, 72px) 24px 0; display: grid; gap: clamp(72px, 12vh, 140px); max-width: 1120px; margin: 0 auto; }
+  .mode { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(32px, 6vw, 96px); }
+  .mode:nth-child(even) .phone-wrap { order: -1; }
+  .mode .tag { margin: 0 0 14px; font-size: clamp(14px, 1.3vw, 18px); }
+  .mode h2 { font-size: clamp(38px, min(5.2vw, 10vh), 74px); }
+  .mode .say { margin: 22px 0 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; color: var(--soft); max-width: 25em; text-wrap: pretty; }
+  .facts { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 11px; font-size: 17px; line-height: 1.4; }
+  .facts li { position: relative; padding-left: 26px; }
+  .facts li::before { content: ""; position: absolute; left: 0; top: .22em; width: 11px; height: 16px; border-radius: 3px; background: var(--grad); transform: rotate(-8deg); }
+  .phone-wrap { perspective: 1500px; display: flex; justify-content: center; position: relative; }
+  .phone-wrap::before { content: ""; position: absolute; inset: 4% -4%; background: radial-gradient(closest-side, rgba(150,100,255,.34), rgba(150,100,255,0)); pointer-events: none; }
+  .phone { position: relative; width: clamp(220px, 24vw, 300px); padding: 9px; border-radius: 50px; background: #08070f;
+           box-shadow: inset 0 0 0 2px rgba(255,255,255,.5), inset 0 0 0 5px #23212e, 0 40px 70px rgba(0,0,0,.6); transform: rotateY(-13deg) rotateX(4deg) rotate(2deg); }
+  .mode:nth-child(even) .phone { transform: rotateY(13deg) rotateX(4deg) rotate(-2deg); }
+  .phone img { width: 100%; border-radius: 41px; }
+
+  /* cards held as a hand */
+  .fan { display: flex; justify-content: center; }
+  .fan img { flex: none; width: var(--f); aspect-ratio: 540 / 800; border-radius: var(--card-r); margin: 0 calc(var(--f) * -.015); filter: drop-shadow(0 12px 18px rgba(0,0,0,.45));
+             transform: translateY(calc(var(--d) * var(--d) * var(--f) * .035)) rotate(calc(var(--d) * 6deg)); transition: transform .35s cubic-bezier(.2,.9,.25,1.2); }
+  @media (hover: hover) { .fan img:hover { transform: translateY(calc(var(--f) * -.1)) rotate(calc(var(--d) * 3deg)) scale(1.05); } }
+  .mode .fan { --f: clamp(58px, 6.8vw, 90px); justify-content: flex-start; margin: 34px 0 0 calc(var(--f) * .2); }
+
+  /* ─── packs of one's own, and what is free ─── */
+  .own, .start { padding: clamp(40px, 7vh, 88px) 24px; text-align: center; }
+  .own .fan { --f: clamp(80px, 13vw, 168px); margin-top: clamp(36px, 5vw, 60px); padding-bottom: 28px; }
+  .own .say, .start .say { margin: 20px auto 0; max-width: 31em; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; color: var(--soft); text-wrap: balance; }
+  .note { margin: 14px auto 0; max-width: 40em; color: rgba(236,232,255,.62); font-size: 15px; text-wrap: balance; }
+  .start { padding-bottom: clamp(72px, 12vh, 130px); }
+  .start .badge { margin-top: 34px; }
 
   footer { padding: 28px 20px max(36px, env(safe-area-inset-bottom)); text-align: center; color: var(--faint); font-size: 13.5px; border-top: 1px solid rgba(255,255,255,.08); }
   footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-bottom: 14px; font-size: 15px; }
@@ -183,6 +214,7 @@
     .chips span { font-size: 17px; padding: 11px 18px; }
     h2 { font-size: 9vw; }
     :lang(en) h2 { font-size: 8vw; }
+    .mode h2, :lang(en) .mode h2 { font-size: 6vw; }
   }
   @media (max-width: 700px) {
     h1 { font-size: 12.6vw; }
@@ -190,6 +222,12 @@
     h2 { font-size: 10vw; }
     :lang(en) h2 { font-size: 8.8vw; }
     .ln { white-space: nowrap; }
+    .mode { grid-template-columns: 1fr; gap: 40px; }
+    .mode:nth-child(even) .phone-wrap { order: 0; }
+    .mode h2, :lang(en) .mode h2 { font-size: 10.4vw; }
+    .phone { width: 64vw; }
+    .mode .fan { --f: 16.5vw; justify-content: center; margin-left: 0; }
+    .own .fan { --f: 17vw; }
     .logo { width: 48vw; }
     .row { --w: 25vw; }
     .row .side { display: none; }
@@ -230,7 +268,7 @@
       <span class="line shade"><span class="rise ln plain" data-i18n="h1a">Hear the song.</span></span>
       <span class="line glow"><span class="rise ln accent"><span class="gw" data-i18n="h1b">Guess the year.</span></span></span>
     </h1>
-    <p class="kick" data-i18n="kick">Listen. Guess the year. Win.</p>
+    <p class="kick" data-i18n="kick">With friends. On your own. Every day.</p>
 
     <div class="stage" id="stage" aria-hidden="true">
       <div class="floor"></div>
@@ -250,11 +288,67 @@
         <img data-badge alt="Download on the App Store" src="assets/badge/appstore_en.svg" width="175" height="58">
       </a>
       <div class="chips">
-        <span data-i18n="c1">4,000+ cards</span><span data-i18n="c2">10+ packs</span><span data-i18n="c3">2–6 players</span>
+        <span data-i18n="c1">7,000+ cards</span><span data-i18n="c2">20+ packs</span><span data-i18n="c3">2 to 6 players</span>
       </div>
     </div>
   </section>
 
+  <section class="modes">
+    <div class="mode">
+      <div class="reveal">
+        <p class="kick tag" data-i18n="mt">Multiplayer</p>
+        <h2>
+          <span class="ln plain" data-i18n="m1">Play</span>
+          <span class="ln accent"><span class="gw" data-i18n="m2">together</span></span>
+        </h2>
+        <p class="say" data-i18n="ms">Put the song in the right place on your timeline and you keep the card. First to 10 cards wins.</p>
+        <ul class="facts">
+          <li data-i18n="m3">Pass one phone around, up to 6 players.</li>
+          <li data-i18n="m4">Or use up to 4 phones on the same Wi-Fi.</li>
+          <li data-i18n="m5">Guess the title and artist too, and charge Skip, Clue and Blackout.</li>
+        </ul>
+      </div>
+      <div class="phone-wrap reveal"><div class="phone"><img data-shot="game" data-i18n-alt="ma" alt="The game board: a timeline with song cards" loading="lazy" width="720" height="1565"></div></div>
+    </div>
+    <div class="mode">
+      <div class="reveal">
+        <p class="kick tag" data-i18n="st">Solo</p>
+        <h2>
+          <span class="ln plain" data-i18n="s1">Play on</span>
+          <span class="ln accent"><span class="gw" data-i18n="s2">your own</span></span>
+        </h2>
+        <p class="say" data-i18n="ss">Three worlds with 30 levels. Every level is about one thing, like coffee, disco or movie villains.</p>
+        <ul class="facts">
+          <li data-i18n="s3">You have three stars, and each mistake costs one.</li>
+          <li data-i18n="s4">The first five levels are free.</li>
+        </ul>
+        <div class="fan" aria-hidden="true">
+          <img src="assets/cards/day_2.webp" alt="" loading="lazy" width="360" height="533" style="--d:-2">
+          <img src="assets/cards/day_6.webp" alt="" loading="lazy" width="360" height="533" style="--d:-1">
+          <img src="assets/cards/night_4.webp" alt="" loading="lazy" width="360" height="533" style="--d:0">
+          <img src="assets/cards/show_2.webp" alt="" loading="lazy" width="360" height="533" style="--d:1">
+          <img src="assets/cards/show_9.webp" alt="" loading="lazy" width="360" height="533" style="--d:2">
+        </div>
+      </div>
+      <div class="phone-wrap reveal"><div class="phone"><img data-shot="solo" data-i18n-alt="sa" alt="Solo: the road through the levels" loading="lazy" width="720" height="1565"></div></div>
+    </div>
+    <div class="mode">
+      <div class="reveal">
+        <p class="kick tag" data-i18n="dt">Daily Hitsy</p>
+        <h2>
+          <span class="ln plain" data-i18n="d1">New songs</span>
+          <span class="ln accent"><span class="gw" data-i18n="d2">every day</span></span>
+        </h2>
+        <p class="say" data-i18n="ds">Everyone gets the same songs. Try to reach 10 cards before you run out of stars.</p>
+        <ul class="facts">
+          <li data-i18n="d3">Build a streak and collect trophies.</li>
+          <li data-i18n="d4">See how you did compared to other players.</li>
+          <li data-i18n="d5">Today’s challenge is always free.</li>
+        </ul>
+      </div>
+      <div class="phone-wrap reveal"><div class="phone"><img data-shot="daily" data-i18n-alt="da" alt="Daily Hitsy: today’s card and the play button" loading="lazy" width="720" height="1565"></div></div>
+    </div>
+  </section>
 
   <section class="packs">
     <h2 class="reveal">
@@ -264,7 +358,35 @@
     <div class="reel" aria-label="Packs">
       <div class="track" id="track"></div>
     </div>
-    <p class="free reveal" data-i18n="free">The Hits pack is always free · Your first game of every pack is free</p>
+  </section>
+
+  <section class="own">
+    <h2 class="reveal">
+      <span class="ln plain" data-i18n="o1">Create your</span>
+      <span class="ln accent"><span class="gw" data-i18n="o2">own packs</span></span>
+    </h2>
+    <p class="say reveal" data-i18n="os">Pick your own songs from Apple Music, design the card and play with your friends.</p>
+    <p class="note reveal" data-i18n="on">Included when you have unlocked all packs.</p>
+    <div class="fan reveal" aria-hidden="true">
+      <img src="assets/cards/own_2.webp" alt="" loading="lazy" width="360" height="533" style="--d:-2">
+      <img src="assets/cards/own_3.webp" alt="" loading="lazy" width="360" height="533" style="--d:-1">
+      <img src="assets/cards/own_1.webp" alt="" loading="lazy" width="360" height="533" style="--d:0">
+      <img src="assets/cards/own_4.webp" alt="" loading="lazy" width="360" height="533" style="--d:1">
+      <img src="assets/cards/own_5.webp" alt="" loading="lazy" width="360" height="533" style="--d:2">
+    </div>
+  </section>
+
+  <section class="start">
+    <h2 class="reveal">
+      <span class="ln plain" data-i18n="f1">Free</span>
+      <span class="ln accent"><span class="gw" data-i18n="f2">to start</span></span>
+    </h2>
+    <p class="say reveal" data-i18n="fs">Daily Hitsy, five Solo levels and two games of Hits a day are free. No ads.</p>
+    <p class="note reveal" data-i18n="fm">With Apple Music you hear full songs. Without it you play with 30 second clips.</p>
+    <a class="badge reveal" href="https://apps.apple.com/app/apple-store/id6758674483?pt=128462872&amp;ct=hitsy_se&amp;mt=8" aria-label="Download on the App Store">
+      <img data-badge alt="Download on the App Store" src="assets/badge/appstore_en.svg" width="175" height="58">
+    </a>
+    <p class="note reveal" data-i18n="fd">For iPhone and iPad with iOS 18 or later. The game speaks English, Swedish, Norwegian, Danish, Finnish, German and Dutch.</p>
   </section>
 </main>
 
@@ -279,31 +401,55 @@
 </footer>
 
 <script>
+  // [card back, English name, Swedish name], in the order of the game's own library
   const PACKS = [
-    ['hits', 'Hits'], ['all_time_hits', 'All Time Hits'], ['party_anthems', 'Party Anthems'], ['guilty_pleasures', 'Guilty Pleasures'],
-    ['summer_bops', 'Summer Bops'], ['karaoke_bangers', 'Karaoke Bangers'], ['best_of_british', 'Best of British'],
-    ['eurohits', 'Eurohits'], ['film_tv', 'Film & TV'], ['pop_culture', 'Pop Culture'], ['everything', 'Everything'],
+    ['hits', 'Hits', 'Hits'], ['popstar', 'Popstar', 'Popstar'], ['everything', 'Everything', 'Allt'],
+    ['rap', 'Rap Classics', 'Rap Classics'], ['rock', 'Rock ’n’ Roll', 'Rock ’n’ Roll'], ['rnb', 'R&amp;B &amp; Soul', 'R&amp;B &amp; Soul'],
+    ['dance', 'Dance', 'Dance'], ['emo', 'Emo &amp; Pop Punk', 'Emo &amp; Pop Punk'], ['indie', 'Indie Rock', 'Indie Rock'],
+    ['country', 'Country', 'Country'], ['kpop', 'K-pop', 'K-pop'], ['all_time_hits', 'All Time Hits', 'All Time Hits'],
+    ['svenska', null, 'Svenska hits'], ['melfest', null, 'Melfest'],   // sold in Sweden only, so only on the Swedish page
+    ['best_of_british', 'Best of British', 'Brittiska hits'], ['usa', 'Made in USA', 'Made in USA'], ['eurohits', 'Eurohits', 'Eurohits'],
+    ['party_anthems', 'Party', 'Party'], ['divas', 'Divas', 'Divas'], ['karaoke_bangers', 'Karaoke Bangers', 'Karaoke'],
+    ['summer_bops', 'Summer Bops', 'Sommarhits'], ['guilty_pleasures', 'Guilty Pleasures', 'Guilty Pleasures'],
+    ['film_tv', 'Film &amp; TV', 'Film &amp; TV'], ['pop_culture', 'Pop Culture', 'Popkultur'],
   ];
   const track = document.getElementById('track');
-  const one = PACKS.map(([k, n]) => `<div class="back"><img src="assets/backs/${k}.webp" alt="${n}" loading="lazy" width="540" height="800"><b>${n}</b></div>`).join('');
-  track.innerHTML = one + one.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"');
+  function drawPacks(l) {
+    const one = PACKS.map(([k, en, sv]) => [k, l === 'sv' ? sv : en]).filter(([, n]) => n)
+      .map(([k, n]) => `<div class="back"><img src="assets/backs/${k}.webp" alt="" loading="lazy" width="540" height="800"><b>${n}</b></div>`);
+    if (one.length % 2) one.push(one[0]);   // the backs lean every other way, so the loop needs an even number
+    track.innerHTML = one.join('') + one.join('').replace(/<div class="back">/g, '<div class="back" aria-hidden="true">');
+  }
 
   const T = {
-    sv: { h1a: 'Hör låten.', h1b: 'Gissa året.', kick: 'Lyssna på låten. Gissa året. Vinn.',
-          c1: '4 000+ kort', c2: '10+ kortlekar', c3: '2–6 spelare',
-          p1: 'En kortlek', p2: 'för varje fest', free: 'Hits-kortleken är alltid gratis · Första matchen i varje kortlek är gratis',
+    sv: { h1a: 'Hör låten.', h1b: 'Gissa året.', kick: 'Med vänner. Själv. Varje dag.',
+          c1: '7 000+ kort', c2: '20+ kortlekar', c3: '2 till 6 spelare',
+          mt: 'Multiplayer', m1: 'Spela', m2: 'tillsammans',
+          ms: 'Lägg låten på rätt plats på din tidslinje så får du behålla kortet. Först till 10 kort vinner.',
+          m3: 'Skicka runt en mobil, upp till 6 spelare.', m4: 'Eller spela på upp till 4 mobiler på samma wifi.',
+          m5: 'Gissa också låt och artist, och ladda Hoppa över, Ledtråd och Blackout.', ma: 'Spelplanen: en tidslinje med låtkort',
+          st: 'Solo', s1: 'Spela', s2: 'själv',
+          ss: 'Tre världar med 30 nivåer. Varje nivå handlar om en sak, som kaffe, disco eller filmskurkar.',
+          s3: 'Du har tre stjärnor, och varje fel kostar en.', s4: 'De fem första nivåerna är gratis.', sa: 'Solo: vägen genom nivåerna',
+          dt: 'Dagens Hitsy', d1: 'Nya låtar', d2: 'varje dag',
+          ds: 'Alla får samma låtar. Försök nå 10 kort innan stjärnorna är slut.',
+          d3: 'Bygg en streak och samla troféer.', d4: 'Se hur det gick jämfört med andra spelare.', d5: 'Dagens utmaning är alltid gratis.',
+          da: 'Dagens Hitsy: dagens kort och spelknappen',
+          p1: 'En kortlek', p2: 'för varje fest',
+          o1: 'Skapa egna', o2: 'kortlekar', os: 'Välj dina egna låtar från Apple Music, designa kortet och spela med dina vänner.',
+          on: 'Ingår när du har låst upp alla kortlekar.',
+          f1: 'Gratis', f2: 'att börja', fs: 'Dagens Hitsy, fem nivåer i Solo och två matcher Hits om dagen är gratis. Ingen reklam.',
+          fm: 'Med Apple Music hör du hela låtar. Utan spelar du med klipp på 30 sekunder.',
+          fd: 'För iPhone och iPad med iOS 18 eller senare. Spelet finns på svenska, engelska, norska, danska, finska, tyska och nederländska.',
           support: 'Support', privacy: 'Integritetspolicy',
           legal: 'Hitsy görs av Emil Alexander Lindgren, enskild firma i Sverige · Momsnr SE010420021701',
           tm: 'Apple, App Store och Apple Music är varumärken som tillhör Apple Inc.',
-          badge: 'Hämta i App Store', title: 'Hitsy – Hör låten. Gissa året.' },
-    en: { h1a: 'Hear the song.', h1b: 'Guess the year.', kick: 'Listen. Guess the year. Win.',
-          c1: '4,000+ cards', c2: '10+ packs', c3: '2–6 players',
-          p1: 'A pack', p2: 'for every party', free: 'The Hits pack is always free · Your first game of every pack is free',
-          support: 'Support', privacy: 'Privacy Policy',
-          legal: 'Hitsy is made by Emil Alexander Lindgren, a sole trader in Sweden · VAT no. SE010420021701',
-          tm: 'Apple, App Store and Apple Music are trademarks of Apple Inc.',
-          badge: 'Download on the App Store', title: 'Hitsy – Hear the song. Guess the year.' },
+          badge: 'Hämta i App Store', title: 'Hitsy: Hör låten. Gissa året.' },
+    en: { badge: 'Download on the App Store', title: document.title },
   };
+  // The English words are the page's own, read before anything is changed
+  document.querySelectorAll('[data-i18n]').forEach((el) => { T.en[el.dataset.i18n] = el.textContent; });
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => { T.en[el.dataset.i18nAlt] = el.alt; });
   let lang = null;
   const front = (y) => `assets/fronts/${y}_${lang}.webp`;
   function setLang(l) {
@@ -313,6 +459,9 @@
     document.title = d.title;
     document.querySelectorAll('[data-i18n]').forEach((el) => { const v = d[el.dataset.i18n]; if (typeof v === 'string') el.textContent = v; });
     document.querySelectorAll('[data-year]').forEach((el) => { el.src = front(el.dataset.year); });
+    document.querySelectorAll('[data-shot]').forEach((el) => { el.src = `assets/screens/${el.dataset.shot}_${l}.webp`; });
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.alt = d[el.dataset.i18nAlt]; });
+    drawPacks(l);
     document.querySelectorAll('[data-badge]').forEach((el) => { el.src = `assets/badge/appstore_${l}.svg`; el.alt = d.badge; el.parentElement.setAttribute('aria-label', d.badge); });
     document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
   }
